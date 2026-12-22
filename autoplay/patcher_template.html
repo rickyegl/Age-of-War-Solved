@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age of War autoplay patcher</title>
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.5 system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1{font-size:1.5rem;margin:0 0 .5rem}
+label{display:block;border:2px dashed #8a7448;border-radius:10px;padding:2.5rem 1rem;text-align:center;cursor:pointer;margin:1.5rem 0}
+label.over{background:#8a744833}label:focus-within{outline:3px solid #b98a2e}
+input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{min-height:1.5em;font-weight:600}
+</style></head><body>
+<h1>Age of War autoplay patcher</h1>
+<p>Choose your own copy of the Age of War SWF. The patched game downloads back to you. Nothing is uploaded.</p>
+<label id="drop"><input type="file" id="f" accept=".swf">Drop age_of_war.swf here, or click to choose it</label>
+<p id="msg" role="status"></p>
+<p>Open the patched file in a Flash player such as Ruffle, then pick a difficulty. Press A to turn the autopilot on or off, and Space to pause.</p>
+<script>
+const CODE=Uint8Array.from(atob("@@CODE@@"),c=>c.charCodeAt(0)),SHA="@@SHA@@";
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function patch(raw){
+  const sig=String.fromCharCode(...raw.slice(0,3));let body;
+  if(sig==="CWS")body=await pipe(raw.slice(8),new DecompressionStream("deflate"));
+  else if(sig==="FWS")body=raw.slice(8);else throw Error("That is not a Flash (SWF) file.");
+  const v=new DataView(body.buffer,body.byteOffset,body.length);let p=((5+4*(body[0]>>3)+7)>>3)+4;
+  for(;;){const h=v.getUint16(p,true);let n=h&63,k=2;if(n===63){n=v.getUint32(p+2,true);k=6}if(h>>6===1)break;p+=k+n}
+  const out=new Uint8Array(body.length+CODE.length+6),o=new DataView(out.buffer);
+  out.set(body.subarray(0,p));o.setUint16(p,(12<<6)|63,true);o.setUint32(p+2,CODE.length,true);out.set(CODE,p+6);out.set(body.subarray(p),p+6+CODE.length);
+  const z=await pipe(out,new CompressionStream("deflate")),r=new Uint8Array(z.length+8);
+  r.set([67,87,83,raw[3]]);new DataView(r.buffer).setUint32(4,out.length+8,true);r.set(z,8);return r;
+}
+const msg=document.getElementById("msg"),drop=document.getElementById("drop");
+async function go(file){
+  if(!file)return;msg.textContent="Patching...";
+  try{const raw=new Uint8Array(await file.arrayBuffer()),r=await patch(raw);
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([r],{type:"application/x-shockwave-flash"}));a.download="age_of_war_autoplay.swf";a.click();
+    let note="";if(crypto.subtle){const d=[...new Uint8Array(await crypto.subtle.digest("SHA-256",raw))].map(x=>x.toString(16).padStart(2,"0")).join("");if(d!==SHA)note=" This is a different version of the game than the one tested, so it may misbehave."}
+    msg.textContent="Done. Saved as age_of_war_autoplay.swf."+note;
+  }catch(e){msg.textContent=e.message}
+}
+document.getElementById("f").onchange=e=>go(e.target.files[0]);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};drop.ondragleave=()=>drop.classList.remove("over");
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");go(e.dataTransfer.files[0])};
+</script></body></html>

@@ -1,0 +1,32 @@
+[real1] f10 T1/E1 $175 xp0 base 500 enemy 500 me0+0 en0 tur 0,0,0,0 taps 0
+[real1] f1011 T1/E1 $95 xp80 base 500 enemy 500 me4+2 en5 tur 0,0,0,0 taps 0
+[real1] f2011 T1/E1 $10 xp398 base 500 enemy 500 me5+1 en5 tur 0,0,0,0 taps 0
+[real1] f3012 T1/E1 $36 xp778 base 500 enemy 500 me3+3 en3 tur 0,0,0,0 taps 51
+[real1] f4014 T1/E1 $14 xp1032 base 500 enemy 500 me2+1 en5 tur 0,0,0,0 taps 51.5
+[real1] f5015 T1/E1 $20 xp1214 base 500 enemy 500 me3+3 en3 tur 0,0,0,0 taps 142.5
+[real1] f6015 T1/E1 $114 xp1550 base 500 enemy 500 me0+0 en6 tur 0,0,0,0 taps 142.5
+[real1] f7017 T1/E1 $135 xp1986 base 500 enemy 500 me2+4 en3 tur 0,0,0,0 taps 214.5
+[real1] f8018 T1/E2 $6 xp2519 base 500 enemy 1100 me5+0 en6 tur 2,0,0,0 taps 214.5
+[real1] f9020 T1/E2 $176 xp3447 base 500 enemy 1100 me4+5 en4 tur 2,0,0,0 taps 249.5
+[real1] f10021 T1/E2 $14 xp3828 base 500 enemy 1100 me12+0 en6 tur 2,0,0,0 taps 249.5
+[real1] f11022 T1/E2 $214 xp4910 base 500 enemy 1100 me12+0 en4 tur 2,0,0,0 taps 249.5
+[real1] f12022 T1/E2 $242 xp5668 base 500 enemy 1100 me11+1 en6 tur 2,0,0,0 taps 249.5
+[real1] f13023 T1/E2 $411 xp6869 base 500 enemy 1100 me11+1 en3 tur 2,0,0,0 taps 249.5
+[real1] f14024 T1/E2 $391 xp7418 base 500 enemy 1100 me12+0 en5 tur 2,0,0,0 taps 249.5
+[real1] turret click missed, cancelling
+[real1] f15024 T1/E2 $0 xp9615 base 500 enemy 1100 me9+0 en6 tur 2,2,0,0 taps 249.5
+[real1] f16025 T1/E3 $1078 xp12586 base 500 enemy 2000 me6+5 en5 tur 2,2,0,0 taps 269.5
+[real1] f17026 T1/E3 $1749 xp14680 base 500 enemy 2000 me15+1 en6 tur 2,2,0,0 taps 269.5
+[real1] f18026 T1/E3 $2114 xp16527 base 500 enemy 2000 me15+1 en5 tur 2,2,0,0 taps 269.5
+[real1] f19027 T1/E3 $3069 xp19346 base 500 enemy 2000 me15+1 en5 tur 2,2,0,0 taps 269.5
+[real1] f20027 T1/E3 $4829 xp23729 base 500 enemy 2000 me15+1 en4 tur 2,2,0,0 taps 269.5
+[real1] f21029 T1/E3 $7094 xp29169 base 500 enemy 2000 me15+1 en5 tur 2,2,0,0 taps 269.5
+[real1] f22032 T1/E3 $8654 xp33687 base 500 enemy 2000 me11+5 en4 tur 2,2,0,0 taps 269.5
+[real1] f23032 T1/E3 $10949 xp39079 base 500 enemy 2000 me15+1 en4 tur 2,2,0,0 taps 269.5
+[real1] f24032 T1/E4 $13409 xp45046 base 500 enemy 3200 me14+5 en5 tur 2,2,0,0 taps 269.5
+[real1] f25034 T1/E4 $18679 xp56418 base 500 enemy 3200 me19+1 en4 tur 2,2,0,0 taps 269.5
+[real1] f26034 T1/E4 $24074 xp68425 base 500 enemy 3200 me18+2 en6 tur 2,2,0,0 taps 269.5
+[real1] JUMP at f26076 cash 25984 xp 72352
+[real1] f27037 T4/E4 $334 xp97241 base 3200 enemy 3200 me25+0 en1 tur 2,2,0,0 taps 347.5
+[real1] f28039 T4/E4 $784 xp120641 base 3200 enemy 2882 me24+0 en1 tur 2,2,0,0 taps 403.5
+[real1] END frame 14 => WIN live frames ~28307 real 15.2 min taps 422.5
