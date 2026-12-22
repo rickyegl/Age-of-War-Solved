@@ -2,7 +2,6 @@
 body.bin
 node_modules/
 __pycache__/
-autoplay/autoplay-patcher.html
 simulator/validate
 training/cem
 training/tap

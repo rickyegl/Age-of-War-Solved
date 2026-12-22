@@ -11,8 +11,8 @@ How to beat Age of War on Impossible, worked out only from the game's own code.
 
 ## Watch it play itself
 
-1. Download `autoplay-patcher.html` from [Releases](../../releases).
-2. Open it and choose your own copy of the Age of War SWF.
+1. Download [`autoplay-patcher.html`](autoplay/autoplay-patcher.html) (open it, then use the download button).
+2. Open the downloaded page in a browser and choose your own copy of the Age of War SWF.
 3. Open the patched file in a Flash player such as Ruffle, and pick a difficulty.
 
 Press **A** to turn the autopilot on or off, and **Space** to pause. A game takes about 15 to 20 minutes. The autopilot pays normal prices and waits for normal training times. The game itself isn't included here because it isn't mine to share.
